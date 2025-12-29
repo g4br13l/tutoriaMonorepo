@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    // Target & Module System (Bun optimized)
+    "target": "esnext",
+    "lib": ["ESNext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+
+    // JSX Configuration (Hono.js)
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+
+    // Type Checking (Strict mode)
+    "strict": true,
+    "strictFunctionTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+
+    // Module Interop
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+
+    // Emit (Bun handles compilation)
+    "noEmit": true,
+
+    // Performance
+    "skipLibCheck": true,
+    "incremental": false,
+
+    // Type Definitions
+    "types": ["bun-types"],
+
+    // Path Mapping
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*", "eslint.config.mts"],
+  "exclude": ["node_modules", "dist"]
+}

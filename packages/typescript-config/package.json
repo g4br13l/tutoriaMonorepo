@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
+  "scripts": {
+    "lint": "bunx eslint . --max-warnings 0",
+    "check-types": "bunx tsc --noEmit"
+  },
   "publishConfig": {
     "access": "public"
   }

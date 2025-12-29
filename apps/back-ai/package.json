@@ -1,0 +1,23 @@
+{
+  "name": "back-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --hot src/main.ts",
+    "build": "bun build src/main.ts --outdir ./dist",
+    "lint": "bunx eslint . --max-warnings 0",
+    "check-types": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.1.3",
+    "hono": "^4.10",
+    "hono-pino": "^0.10.3",
+    "pino": "^10.1",
+    "stoker": "^2.0.1",
+    "zod": "^4.1"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@types/bun": "1.3.4"
+  }
+}

@@ -1,135 +1,207 @@
-# Turborepo starter
+# Tutoria Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+A monorepo containing multiple applications and shared packages for the Tutoria educational platform. This monorepo uses Turborepo for build orchestration and Bun as the package manager and runtime.
 
-## Using this example
+## ⌨️ Tech Stack
 
-Run the following command:
+- **Package Manager & Runtime**: Bun 1.3.2
+- **Build System**: Turborepo 2.6.3
+- **Backend Framework**: Hono (for back-ai)
+- **Frontend Framework**: Next.js 16 with React 19.2
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4
+- **Linting**: ESLint with antfu/eslint-config (custom config)
+- **Validation**: Zod 4
 
-```sh
-npx create-turbo@latest
+## 📁 Monorepo Structure
+
+```
+tutoriaMonorepo/
+├── apps/                   # Applications
+│   ├── back-ai/            # AI-powered backend service
+│   ├── back-tutoria/       # Main backend service (planned)
+│   ├── front-admin/        # Admin frontend (Next.js)
+│   ├── front-student/      # Student frontend (planned)
+│   └── docs/               # Documentation
+├── packages/               # Shared packages
+│   ├── eslint-config/      # Shared ESLint configuration
+│   ├── typescript-config/  # Shared TypeScript configurations
+│   └── ui/                 # Shared UI components library
+└── turbo.json              # Turborepo configuration
 ```
 
-## What's inside?
+## 🚀 Applications
 
-This Turborepo includes the following packages/apps:
+### `back-ai`
+AI-powered backend service for document processing and question generation.
 
-### Apps and Packages
+- **Port**: 3000
+- **Framework**: Hono with Bun runtime
+- **Features**:
+  - Document management (PDF, DOCX, JSON, HTML)
+  - AI-powered question generation from documents
+  - OpenAPI documentation support
+  - Modular architecture with ports & adapters pattern
+- **Key Modules**:
+  - Document module (core entity, use cases, routes)
+  - Questions module (core entity, use cases)
+  - Shared infrastructure (HTTP, validation, logging)
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+**Run**: `cd apps/back-ai && bun run dev`
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### `front-admin`
+Admin frontend application.
 
-### Utilities
+- **Framework**: Next.js 15 with Turbopack
+- **Styling**: Tailwind CSS 4
+- **Linting**: Eslint
+- **Features**: Admin interface for managing the Tutoria platform
 
-This Turborepo has some additional tools already setup for you:
+**Run**: `cd apps/front-admin && bun run dev` (default port: 3001)
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### `back-tutoria` (Planned)
+Main backend service for the Tutoria platform.
+
+### `front-student` (Planned)
+Student-facing frontend application.
+
+## 📦 Shared Packages
+
+### `@repo/eslint-config`
+Shared ESLint configuration for the monorepo.
+
+- Exports: `nodeLint`, `reactLint`
+- Based on `@antfu/eslint-config`
+- Includes React hooks, Turbo, and custom plugins
+
+### `@repo/typescript-config`
+Shared TypeScript configuration presets.
+
+- `base.json`: Base TypeScript configuration
+- `nextjs.json`: Next.js specific configuration
+- `react-library.json`: React library configuration
+
+### `@repo/ui`
+Shared React UI components library.
+
+- Reusable components: `Button`, `Card`, `Code`
+- Used across frontend applications
+- React 19 compatible
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- **Bun 1.3.2** (exact version required)
+  - Install: `curl -fsSL https://bun.sh/install | bash`
+  - Or follow instructions at [bun.sh](https://bun.sh)
+
+### Installation
+
+```sh
+bun install
+```
+
+### Development
+
+Run all applications in development mode:
+
+```sh
+bun run dev
+```
+
+Run a specific application:
+
+```sh
+cd apps/back-ai && bun run dev
+# or
+cd apps/front-admin && bun run dev
+```
 
 ### Build
 
-To build all apps and packages, run the following command:
+Build all applications:
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+```sh
+bun run build
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+### Linting
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+Lint all projects:
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+```sh
+bun run lint
 ```
 
-### Develop
+### Type Checking
 
-To develop all apps and packages, run the following command:
+Check types across all projects:
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```sh
+bun run check-types
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+### Formatting
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+Format all code:
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```sh
+bun run format
 ```
 
-### Remote Caching
+## 📝 Available Scripts
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+| Script | Description |
+|--------|-------------|
+| `bun run dev` | Start all applications in development mode |
+| `bun run build` | Build all applications |
+| `bun run lint` | Lint all projects |
+| `bun run check-types` | Type check all projects |
+| `bun run format` | Format all code |
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+## 🏛️ Architecture
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+### Backend Architecture (`back-ai`)
 
+The backend follows a **ports & adapters (hexagonal) architecture**:
+
+- **Core**: Domain entities, use cases, and ports (interfaces)
+- **Implementation**: Adapters for routes (Hono), persistence, and external services
+- **Shared**: Infrastructure code (HTTP, validation, logging, immutability)
+
+**Module Structure**:
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+modules/
+├── document/
+│   ├── core/              # Domain logic
+│   │   ├── document.entity.ts
+│   │   ├── document.ports.ts
+│   │   └── document.uc.ts
+│   └── implementation/   # Adapters
+│       └── route/
+│           └── hono/
+└── questions/
+    └── core/
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## 🔧 Development Guidelines
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+1. **Workspace Dependencies**: Use `workspace:*` for internal package references
+2. **Type Safety**: All projects use TypeScript with strict configurations
+3. **Code Quality**: ESLint and Biome are configured for consistent code style
+4. **Turborepo**: Builds are cached and optimized via Turborepo
+5. **Bun**: All scripts use Bun runtime for fast execution
+6. **Sync Dependencies**: Use the command `bunx syncpack list-mismatches` to see dependencies 
+miss matches and the command `bunx syncpack list-mismatches` to fix it.
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
+## 📄 License
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
+Private repository.
 
-## Useful Links
+## 🔗 Useful Links
 
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+- [Bun Documentation](https://bun.sh/docs)
+- [Turborepo Documentation](https://turbo.build/repo/docs)
+- [Hono Documentation](https://hono.dev)
+- [Next.js Documentation](https://nextjs.org/docs)

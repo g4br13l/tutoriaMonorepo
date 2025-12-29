@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // Target & Module System (Bun optimized)
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+
+    // Type Checking (Strict mode)
+    "strict": true,
+    "strictFunctionTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Module Interop
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": false,
+
+    // Emit (Bun handles compilation)
+    "noEmit": true,
+
+    // Performance
+    "skipLibCheck": true,
+
+    // Type Definitions
+    "types": ["bun-types"],
+
+    // Path Mapping
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  // "include": ["src/**/*", "eslint.config.mts"],
+  // "exclude": ["node_modules", "dist"]
+}
