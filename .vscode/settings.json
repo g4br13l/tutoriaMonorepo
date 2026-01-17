@@ -1,11 +1,25 @@
 {
+  // Force LF line endings for all new files
+  "files.eol": "\n",
+  
+  "files.associations": {
+    "*.json": "jsonc",
+    "tsconfig*.json": "jsonc",
+    ".babelrc": "jsonc",
+    ".eslintrc": "jsonc"
+  },
+  "explorer.fileNesting.patterns": {
+    "package.json": "tsconfig*, vite*, pnpm-lock*, package-lock*, bun.lock*, pnpm-workspace*, .npm*, .yarn*, yarn*, .nvm*, tailwind.config*, postcss.config*, .env*, .env., Docker*, .docker*, .babel*, webpack*, .release*, commit*, .eslint*, eslint*, eslint.config*, .lint*, .prettier*, .prettier*, turbo.json, .gitignore*, components.json",
+  },
   "cSpell.words": [
     "bunx",
     "elysia",
     "Elysia",
+    "hono",
     "openai",
     "outdir",
-    "shadcn"
+    "shadcn",
+    "syncpack"
   ],
   // <antfu-eslint>
   "eslint.workingDirectories": [

@@ -10,14 +10,16 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@repo/ui": "workspace:*",
-    "next": "^16",
+    "@repo/ui": "0.1.0",
+    "next": "^16.0.10",
     "react": "^19.2",
     "react-dom": "^19.2"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@repo/core": "0.1.0",
+    "@repo/infra": "0.1.0",
+    "@repo/eslint-config": "0.0.0",
+    "@repo/typescript-config": "0.1.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^20",
     "@types/react": "^19.2",

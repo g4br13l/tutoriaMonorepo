@@ -1,0 +1,19 @@
+{
+  "name": "@repo/infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "bunx eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "0.0.0",
+    "@repo/typescript-config": "0.1.0"
+  },
+  "exports": {
+    "./adapters": "./src/portsAdapters/index.ts",
+    "./shared": "./src/shared/index.ts"
+  }
+}

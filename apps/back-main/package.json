@@ -1,0 +1,19 @@
+{
+  "name": "back-main",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd ../.. && bun --env-file=env/.env --env-file=apps/back-main/env/.env --hot apps/back-main/src/main.ts",
+    "lint": "bunx eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@repo/core": "0.1.0",
+    "@repo/infra-back": "0.1.0",
+    "@repo/eslint-config": "0.0.0",
+    "@repo/typescript-config": "0.1.0"
+  }
+}

@@ -1,102 +1,99 @@
 # Tutoria Monorepo
 
-A monorepo containing multiple applications and shared packages for the Tutoria educational platform. This monorepo uses Turborepo for build orchestration and Bun as the package manager and runtime.
+Monorepo for the Tutoria platform, containing backend services, an admin
+frontend, and shared packages. Built with Bun and Turborepo to keep the
+developer experience fast and consistent.
 
-## ⌨️ Tech Stack
+## Project Name
 
-- **Package Manager & Runtime**: Bun 1.3.2
-- **Build System**: Turborepo 2.6.3
-- **Backend Framework**: Hono (for back-ai)
-- **Frontend Framework**: Next.js 16 with React 19.2
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS 4
-- **Linting**: ESLint with antfu/eslint-config (custom config)
-- **Validation**: Zod 4
+Tutoria Monorepo
 
-## 📁 Monorepo Structure
+## Project Objective
+
+Keep domain logic, UI, and infrastructure centralized so multiple Tutoria apps
+can evolve together with minimal duplication.
+
+## Problem and Solution
+
+**Problem:** Multiple apps (API + admin UI) need consistent domain types, shared
+infrastructure, and aligned tooling. Without a shared workspace, code drifts and
+product changes take longer to ship.
+
+**Solution:** A Bun + Turborepo monorepo with shared packages (`@repo/core`,
+`@repo/infra`, `@repo/infra-back`, `@repo/ui`) and standardized lint/type-check
+rules (`@repo/eslint-config`, `@repo/typescript-config`).
+
+## Main Tech Stack
+
+- **Runtime / Package Manager**: Bun `1.3.2`
+- **Monorepo Orchestration**: Turborepo `^2.7.2`
+- **Language**: TypeScript `^5.9`
+- **Backend**: Hono `4.x` + Zod `4.x`
+- **Frontend**: Next.js `16.x` + React `19.x`
+- **Styling**: Tailwind CSS `4.x`
+- **Linting**: ESLint `9.x` with `@repo/eslint-config`
+
+## Folders and File Structure
 
 ```
 tutoriaMonorepo/
-├── apps/                   # Applications
-│   ├── back-ai/            # AI-powered backend service
-│   ├── back-tutoria/       # Main backend service (planned)
-│   ├── front-admin/        # Admin frontend (Next.js)
-│   ├── front-student/      # Student frontend (planned)
-│   └── docs/               # Documentation
-├── packages/               # Shared packages
-│   ├── eslint-config/      # Shared ESLint configuration
-│   ├── typescript-config/  # Shared TypeScript configurations
-│   └── ui/                 # Shared UI components library
-└── turbo.json              # Turborepo configuration
+├── apps/
+│   ├── back-ai/            # AI-focused backend service
+│   ├── back-main/          # Core backend API
+│   └── front-admin/        # Admin frontend (Next.js)
+├── env/                    # Root environment schema + .env
+├── packages/
+│   ├── core/               # Domain entities & types
+│   ├── eslint-config/      # Shared ESLint configs + custom rules
+│   ├── infra/              # Shared infra helpers (frontend/back)
+│   ├── infra-back/         # HTTP ports/adapters + OpenAPI utilities
+│   ├── typescript-config/  # Shared TS config presets
+│   └── ui/                 # Shared UI component library
+└── turbo.json              # Turborepo pipeline
 ```
 
-## 🚀 Applications
+## Applications
 
 ### `back-ai`
-AI-powered backend service for document processing and question generation.
 
-- **Port**: 3000
-- **Framework**: Hono with Bun runtime
-- **Features**:
-  - Document management (PDF, DOCX, JSON, HTML)
-  - AI-powered question generation from documents
-  - OpenAPI documentation support
-  - Modular architecture with ports & adapters pattern
-- **Key Modules**:
-  - Document module (core entity, use cases, routes)
-  - Questions module (core entity, use cases)
-  - Shared infrastructure (HTTP, validation, logging)
+AI-focused backend service with document and question modules.
 
-**Run**: `cd apps/back-ai && bun run dev`
+- **Port**: `3200`
+- **Framework**: Hono + Bun
+- **Run**: `cd apps/back-ai && bun run dev`
+
+### `back-main`
+
+Main backend API with ports-and-adapters architecture and OpenAPI support.
+
+- **Port**: `3100` (default)
+- **Docs**: `http://localhost:3100/doc`
+- **Run**: `bun run dev:back-main` or `cd apps/back-main && bun run dev`
 
 ### `front-admin`
-Admin frontend application.
 
-- **Framework**: Next.js 15 with Turbopack
-- **Styling**: Tailwind CSS 4
-- **Linting**: Eslint
-- **Features**: Admin interface for managing the Tutoria platform
+Admin web app for Tutoria using the shared UI package.
 
-**Run**: `cd apps/front-admin && bun run dev` (default port: 3001)
+- **Port**: `3001`
+- **Run**: `cd apps/front-admin && bun run dev`
 
-### `back-tutoria` (Planned)
-Main backend service for the Tutoria platform.
+## Shared Packages
 
-### `front-student` (Planned)
-Student-facing frontend application.
+- **`@repo/core`**: Domain entities, types, and shared contracts.
+- **`@repo/infra`**: Cross-app utilities and shared infrastructure helpers.
+- **`@repo/infra-back`**: HTTP ports/adapters with OpenAPI + Zod integration.
+- **`@repo/ui`**: Shared React component library and global styles.
+- **`@repo/eslint-config`**: Shared lint rules + custom conventions.
+- **`@repo/typescript-config`**: Shared `tsconfig` presets.
 
-## 📦 Shared Packages
-
-### `@repo/eslint-config`
-Shared ESLint configuration for the monorepo.
-
-- Exports: `nodeLint`, `reactLint`
-- Based on `@antfu/eslint-config`
-- Includes React hooks, Turbo, and custom plugins
-
-### `@repo/typescript-config`
-Shared TypeScript configuration presets.
-
-- `base.json`: Base TypeScript configuration
-- `nextjs.json`: Next.js specific configuration
-- `react-library.json`: React library configuration
-
-### `@repo/ui`
-Shared React UI components library.
-
-- Reusable components: `Button`, `Card`, `Code`
-- Used across frontend applications
-- React 19 compatible
-
-## 🛠️ Getting Started
+## How to Run the Project
 
 ### Prerequisites
 
-- **Bun 1.3.2** (exact version required)
-  - Install: `curl -fsSL https://bun.sh/install | bash`
-  - Or follow instructions at [bun.sh](https://bun.sh)
+- **Bun `1.3.2`** (exact version)
+  - Install: `https://bun.sh/docs/installation`
 
-### Installation
+### Install Dependencies
 
 ```sh
 bun install
@@ -104,104 +101,133 @@ bun install
 
 ### Development
 
-Run all applications in development mode:
+Run all `dev` tasks via Turborepo:
 
 ```sh
 bun run dev
 ```
 
-Run a specific application:
+Run a single app:
 
 ```sh
 cd apps/back-ai && bun run dev
-# or
+cd apps/back-main && bun run dev
 cd apps/front-admin && bun run dev
 ```
 
 ### Build
 
-Build all applications:
-
 ```sh
 bun run build
 ```
 
-### Linting
-
-Lint all projects:
+### Lint
 
 ```sh
 bun run lint
 ```
 
-### Type Checking
-
-Check types across all projects:
+### Type Check
 
 ```sh
 bun run check-types
 ```
 
-### Formatting
-
-Format all code:
+### Format
 
 ```sh
 bun run format
 ```
 
-## 📝 Available Scripts
+## Other Scripts Available to Run
+
+Root scripts (from `package.json`):
 
 | Script | Description |
-|--------|-------------|
-| `bun run dev` | Start all applications in development mode |
-| `bun run build` | Build all applications |
-| `bun run lint` | Lint all projects |
-| `bun run check-types` | Type check all projects |
-| `bun run format` | Format all code |
+| --- | --- |
+| `bun run dev` | Run all `dev` tasks via Turborepo |
+| `bun run build` | Build all apps/packages |
+| `bun run lint` | Lint all apps/packages |
+| `bun run check-types` | Type-check all apps/packages |
+| `bun run format` | Format all apps/packages |
+| `bun run syncpack-list` | List dependency mismatches |
+| `bun run syncpack-fix` | Fix dependency mismatches |
+| `bun run dev:back-main` | Start `back-main` with env files |
 
-## 🏛️ Architecture
+App-level scripts (typical):
 
-### Backend Architecture (`back-ai`)
+- **`back-ai`**: `dev`, `build`, `lint`, `check-types`
+- **`back-main`**: `dev`, `lint`, `check-types`
+- **`front-admin`**: `dev`, `build`, `start`, `lint`, `check-types`
+- **`@repo/ui`**: `lint`, `check-types`, `generate:component`
 
-The backend follows a **ports & adapters (hexagonal) architecture**:
+## Project Environment Variables
 
-- **Core**: Domain entities, use cases, and ports (interfaces)
-- **Implementation**: Adapters for routes (Hono), persistence, and external services
-- **Shared**: Infrastructure code (HTTP, validation, logging, immutability)
+These are declared in `env/rootEnv.ts` and `apps/back-main/env/backMainEnv.ts`.
 
-**Module Structure**:
+Notes:
+- Defaults are applied if variables are missing.
+- `bun run dev:back-main` loads both env files.
+
+## Project Architecture
+
+- **Monorepo layout** separates app code (`apps/`) and shared libraries
+  (`packages/`).
+- **Backends (`back-main`, `back-ai`)** follow ports-and-adapters conventions.
+  `@repo/infra-back` provides HTTP abstractions and OpenAPI helpers.
+- **Frontend (`front-admin`)** consumes shared domain types (`@repo/core`) and
+  UI components (`@repo/ui`) with shared providers.
+
+Architecture diagrams live in `apps/back-main/draws/`.
+
+## Project Standards and Conventions
+
+- **TypeScript strict mode** via `@repo/typescript-config`.
+- **ESLint rules** via `@repo/eslint-config`.
+- **Type naming**: type aliases end with `T` and type parameters start with `T`.
+- **Formatting**: 2-space indentation, single quotes, no semicolons.
+- **Shared code first**: prefer `@repo/*` packages over local duplication.
+
+## How to Run the Tests
+
+No automated test suite is configured yet. Use `bun run lint` and
+`bun run check-types` to validate changes.
+
+## Examples of How to Use the Main Features
+
+**OpenAPI route with `@repo/infra-back`:**
+
+```ts
+import { z } from '@hono/zod-openapi'
+import { openApiRoute, jsonContent } from '@repo/infra-back/all'
+
+const route = openApiRoute()
+const responseSchema = z.object({ id: z.string() })
+
+export const getResource = route.get('/resource/{id}', {
+  request: { params: z.object({ id: z.string().openapi({ param: { name: 'id', in: 'path' } }) }) },
+  responses: { 200: jsonContent(responseSchema, 'Success') },
+}, (ctx, res) => res.json({ id: ctx.valid.params.id }, 200))
 ```
-modules/
-├── document/
-│   ├── core/              # Domain logic
-│   │   ├── document.entity.ts
-│   │   ├── document.ports.ts
-│   │   └── document.uc.ts
-│   └── implementation/   # Adapters
-│       └── route/
-│           └── hono/
-└── questions/
-    └── core/
+
+**Data table with shared UI + domain types:**
+
+```tsx
+import type { CircuitT } from '@repo/core/domain'
+import type { CustomColumnDefT } from '@repo/ui/components'
+import { DataTable } from '@repo/ui/components'
+
+const columns: CustomColumnDefT<CircuitT, unknown>[] = [/* ... */]
+;<DataTable columns={columns} data={circuits} perPage={4} />
 ```
 
-## 🔧 Development Guidelines
+## How to Contribute
 
-1. **Workspace Dependencies**: Use `workspace:*` for internal package references
-2. **Type Safety**: All projects use TypeScript with strict configurations
-3. **Code Quality**: ESLint and Biome are configured for consistent code style
-4. **Turborepo**: Builds are cached and optimized via Turborepo
-5. **Bun**: All scripts use Bun runtime for fast execution
-6. **Sync Dependencies**: Use the command `bunx syncpack list-mismatches` to see dependencies 
-miss matches and the command `bunx syncpack list-mismatches` to fix it.
+1. Create a feature branch.
+2. Make changes inside the relevant `apps/` or `packages/` folder.
+3. Run `bun run lint` and `bun run check-types`.
+4. Open a PR with a clear summary and test notes.
 
-## 📄 License
+## Project License
 
-Private repository.
-
-## 🔗 Useful Links
-
-- [Bun Documentation](https://bun.sh/docs)
-- [Turborepo Documentation](https://turbo.build/repo/docs)
-- [Hono Documentation](https://hono.dev)
-- [Next.js Documentation](https://nextjs.org/docs)
+Private repository. No `LICENSE` file is defined.

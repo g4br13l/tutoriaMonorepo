@@ -12,6 +12,7 @@ export const nextLintConfig = antfu(
     jsx: true,
     // Disable editor mode to ensure all rules run (may impact performance)
     isInEditor: false,
+    ignores: ['**/*.md', '**/*.mdx'],
   },
   {
     plugins: {
@@ -58,14 +59,20 @@ export const nextLintConfig = antfu(
       ...baseEslintConfig?.rules,
       // React scope no longer necessary with new JSX transform
       'react/react-in-jsx-scope': 'off',
+      // Disable automatic spacing enforcement between JSX children
+      'react/jsx-child-element-spacing': 'off',
+      'style/jsx-child-element-spacing': 'off',
+      'style/jsx-one-expression-per-line': 'off',
     },
   },
   // @ts-expect-error - Type inference issue with rule array format
   typescriptNamingRules,
-  {
-    files: ['**/*.md', '**/*.mdx'],
-    rules: {
-      'style/max-len': 'off',
-    },
-  },
+  // {
+  //   files: ['**/*.md', '**/*.mdx'],
+  //   rules: {
+  //     'style/max-len': 'off',
+  //     'import/no-unused-imports': 'off',
+  //     'import/'
+  //   },
+  // },
 )

@@ -1,13 +1,17 @@
 {
   "name": "@repo/typescript-config",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "license": "MIT",
+  "type": "module",
   "scripts": {
     "lint": "bunx eslint . --max-warnings 0",
     "check-types": "bunx tsc --noEmit"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    "./bunHono": "./src/bunHono.json",
+    "./reactLib": "./src/react-library.json"
   }
 }

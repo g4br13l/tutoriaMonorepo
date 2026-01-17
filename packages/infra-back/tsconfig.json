@@ -1,0 +1,19 @@
+{
+  "extends": "@repo/typescript-config/bunHono",
+  "compilerOptions": {
+    // Path Mapping (project-specific, override if needed)
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "eslint.config.mts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

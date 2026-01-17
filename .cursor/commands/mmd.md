@@ -1,0 +1,1 @@
+Use the mcp-mermaid installed to do this task.

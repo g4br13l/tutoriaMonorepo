@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Front Admin
 
-## Getting Started
+Admin web app for Tutoria, built with Next.js and shared monorepo UI/domain
+packages. It provides a dashboard-style interface (currently with a circuits
+listing) and establishes the shared layout, theme, and navigation shell for
+future admin features.
 
-First, run the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Project Objective
+
+Provide a maintainable admin frontend that reuses shared UI components and
+domain types from the monorepo while keeping a fast developer experience with
+Next.js App Router and Turbopack.
+
+## Problem and Solution
+
+**Problem:** The admin UI needs consistent design, shared domain types, and a
+single place to evolve admin workflows (like managing circuits) without
+duplicating UI logic across apps.
+
+**Solution:** A dedicated Next.js app (`front-admin`) that consumes shared
+packages (`@repo/ui`, `@repo/core`, `@repo/infra`) and centralizes layout,
+theme, and navigation providers.
+
+## Main Tech Stack
+
+| Item | Notes |
+| --- | --- |
+| Next.js 16 | App Router, Turbopack |
+| React 19 + TypeScript | Strict mode |
+| Tailwind | Shared UI styles in `@repo/ui` |
+| shadcn/ui | Configuration in `components.json` |
+| Turborepo + Bun | Monorepo workspaces |
+| Radix UI primitives | Transpiled packages |
+
+## Folder and File Structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/app/` | App Router routes and layouts |
+| `src/app/circuits/` | Circuits listing page and its `_ui` helpers |
+| `src/shared/react/providers/` | App-level providers (theme + sidebar) |
+| `public/` | Static assets and logos |
+| `components.json` | shadcn/ui configuration |
+| `next.config.ts` | Next.js configuration |
+| `eslint.config.mts` | ESLint config from `@repo/eslint-config` |
+
+## How to Run the Project
+
+Prerequisites: Bun `1.3.2` (see root `package.json`).
+
+From the monorepo root:
+
+```
+bun install
+cd apps/front-admin
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs on `http://localhost:3001`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Other Scripts Available
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+From `apps/front-admin`:
 
-## Learn More
+| Script | Description |
+| --- | --- |
+| `bun run dev` | Start Next.js dev server (Turbopack, port 3001) |
+| `bun run build` | Build the app |
+| `bun run start` | Start the production server (requires build) |
+| `bun run lint` | Run ESLint with zero warnings allowed |
+| `bun run check-types` | TypeScript type check |
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No app-specific environment variables are referenced in this project yet.
+If you add client-side variables, use the `NEXT_PUBLIC_` prefix.
 
-## Deploy on Vercel
+## Project Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Area | Details |
+| --- | --- |
+| App Router layout | `src/app/layout.tsx` applies shared UI styles and global providers |
+| Providers | `src/shared/react/providers/appProviders.tsx` wraps the app with `AppThemeProvider` and `SidebarProvider`, reading `sidebar_state` from cookies to persist UI state |
+| Shared packages | `@repo/ui` supplies layout, tables, and base components; `@repo/core` provides domain types (e.g., `CircuitT`); `@repo/infra` exposes shared middleware helpers (see `src/proxy.ts`) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Standards and Conventions
+
+| Standard | Notes |
+| --- | --- |
+| TypeScript strict | Path aliases (`@/*`, `@repo/ui/*`) |
+| ESLint | Configuration via `@repo/eslint-config/nextLint` |
+| UI composition | Shared components from `@repo/ui/components` |
+| shadcn/ui | Configuration stored in `components.json` |
+| Styling | Shared CSS in `@repo/ui/globals.css` |
+
+## How to Run the Tests
+
+No automated tests are configured in this app yet.
+
+## Examples of Using Main Features
+
+Circuits page uses the shared `DataTable` with domain types:
+
+```
+import type { CircuitT } from '@repo/core/domain'
+import type { CustomColumnDefT } from '@repo/ui/components'
+import { DataTable } from '@repo/ui/components'
+
+const columns: CustomColumnDefT<CircuitT, unknown>[] = [/* ... */]
+
+<DataTable columns={columns} data={circuits} perPage={4} />
+```
+
+## How to Contribute
+
+| Step | Action |
+| --- | --- |
+| 1 | Create a feature branch |
+| 2 | Make changes inside `apps/front-admin` |
+| 3 | Run `bun run lint` and `bun run check-types` |
+| 4 | Open a PR with a clear summary and test notes |
+
+## License
+
+No license is defined in the repository. Add a `LICENSE` file at the repo root
+if you need one.

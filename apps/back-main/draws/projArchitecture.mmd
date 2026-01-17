@@ -1,0 +1,165 @@
+classDiagram
+  direction TB
+
+  %% ===========================================
+  %% PORTS (Abstractions - Framework Agnostic)
+  %% ===========================================
+
+  namespace Ports {
+
+    class httpServer_port["httpServer.port"] {
+      <<interface>>
+      +AppRequestT
+      +AppResponseT
+      +AppResponseResultT
+      +AppContextT
+      +AppHandlerFnT
+      +AppRouteT
+      +AppServerConfigT
+    }
+
+    class httpRoute_factory["httpRoute.factory"] {
+      <<factory>>
+      +get(path, fn) AppRouteT
+      +post(path, fn) AppRouteT
+      +put(path, fn) AppRouteT
+      +patch(path, fn) AppRouteT
+      +del(path, fn) AppRouteT
+    }
+
+    class openApiRoute_port["openApiRoute.port"] {
+      <<interface>>
+      +OpenApiMediaTypeT
+      +OpenApiSchemaT
+      +OpenApiRequestBodyT
+      +OpenApiResponseConfigT
+      +OpenApiRouteConfigT
+      +OpenApiValidatedInputT~TConfig~
+      +ExtractJsonResponseT~TConfig~
+      +OpenApiContextT~TConfig~
+      +OpenApiResponseBuilderT~TJsonResponse~
+      +OpenApiHandlerFnT~TConfig~
+      +OpenApiRouteDefinitionT~TPath, TConfig~
+    }
+
+    class openApiRoute_factory["openApiRoute.factory"] {
+      <<factory>>
+      +define(config, handler) OpenApiRouteDefinitionT
+      +get(path, config, handler) OpenApiRouteDefinitionT
+      +post(path, config, handler) OpenApiRouteDefinitionT
+      +put(path, config, handler) OpenApiRouteDefinitionT
+      +patch(path, config, handler) OpenApiRouteDefinitionT
+      +del(path, config, handler) OpenApiRouteDefinitionT
+    }
+
+  }
+
+  %% ===========================================
+  %% ADAPTERS (Hono Implementation)
+  %% ===========================================
+
+  namespace Adapters {
+
+    class httpServerHono_adap["httpServerHono.adap"] {
+      <<adapter>>
+      +HonoAppT~TEnv~
+      +HonoOpenApiAppT
+      -createAppRequestFromHono(c) AppRequestT
+      -createAppResponseFromHono(c) AppResponseT
+      -createAppContextFromHono(c) AppContextT
+      +makeRoute() OpenAPIHono
+      +makeHonoServer(props) Server
+    }
+
+    class openApiServerHono_adap["openApiServerHono.adap"] {
+      <<adapter>>
+      +OpenApiHonoAppT~TEnv~
+      +OpenApiHonoAppWithLoggerT
+      -createOpenApiContext(c) OpenApiContextT
+      -createResponseBuilder(c) OpenApiResponseBuilderT
+      -registerRoute(router, definition) void
+      +makeRouter() OpenAPIHono
+      +makeServer(props) Server
+    }
+
+    class openApiDoc["openApiDoc"] {
+      <<adapter>>
+      +make(app) void
+    }
+
+  }
+
+  %% ===========================================
+  %% APPLICATION (back-main)
+  %% ===========================================
+
+  namespace Application {
+
+    class main["main.ts"] {
+      <<entrypoint>>
+      +openApiServer: Server
+      +default export
+    }
+
+    class circuitsRoute["circuits.route.ts"] {
+      <<route>>
+      +getCircuitParams: ZodSchema
+      +getCircuitsResponse: ZodSchema
+      +getCircuitRoute: OpenApiRouteDefinitionT
+      +circuitRoutes: OpenApiRouteDefinitionT[]
+    }
+
+  }
+
+  %% ===========================================
+  %% EXTERNAL DEPENDENCIES
+  %% ===========================================
+
+  namespace External {
+
+    class HonoZodOpenapi["@hono/zod-openapi"] {
+      <<external>>
+      +OpenAPIHono
+      +createRoute()
+      +RouteConfig
+      +z
+    }
+
+    class Zod["zod"] {
+      <<external>>
+      +ZodType
+      +ZodObject
+      +z.object()
+      +z.string()
+    }
+
+  }
+
+  %% ===========================================
+  %% RELATIONSHIPS
+  %% ===========================================
+
+  %% Port layer dependencies
+  httpRoute_factory ..> httpServer_port : uses AppRouteT
+  openApiRoute_factory ..> openApiRoute_port : uses types
+
+  %% Adapter implements/uses Ports
+  httpServerHono_adap ..|> httpServer_port : implements
+  openApiServerHono_adap ..> openApiRoute_port : uses OpenApiRouteDefinitionT
+  openApiServerHono_adap ..> httpServer_port : uses AppServerConfigT
+
+  %% Adapters use external libs
+  httpServerHono_adap --> HonoZodOpenapi : uses OpenAPIHono
+  openApiServerHono_adap --> HonoZodOpenapi : uses createRoute, OpenAPIHono
+
+  %% Adapter internal composition
+  openApiServerHono_adap --> openApiDoc : registers /doc endpoint
+
+  %% Application layer uses Ports (framework-agnostic!)
+  circuitsRoute --> openApiRoute_factory : openApiRoute()
+  circuitsRoute --> HonoZodOpenapi : z (for .openapi() metadata)
+  circuitsRoute ..> openApiRoute_port : creates OpenApiRouteDefinitionT
+
+  %% Application uses Adapter only at entry point
+  main --> openApiServerHono_adap : openApiServerHono().makeServer()
+  main --> circuitsRoute : imports circuitRoutes

@@ -20,16 +20,20 @@
   },
   "devDependencies": {
     "@eslint/config-inspector": "^1.4.2",
+    "@eslint/js": "^9.39.2",
+    "@stylistic/eslint-plugin": "^5.7.0",
     "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "eslint-config-next": "^16.1.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2"
+    "eslint-plugin-import-lite": "^0.5.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "typescript-eslint": "^8.53.0"
   },
   "peerDependencies": {
     "eslint": "^9.39",
     "typescript": "^5.9.3"
   },
   "exports": {
-    "./nodeLint": "./src/nodeLint.mts",
+    "./bunLint": "./src/bunLint.mts",
     "./reactLint": "./src/reactLint.mts",
     "./nextLint": "./src/nextLint.mts"
   }

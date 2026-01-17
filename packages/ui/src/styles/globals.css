@@ -8,6 +8,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant sidebar-collapsed (&:is(:has([data-slot="sidebar"][data-state="collapsed"]) *));
+@custom-variant sidebar-expanded (&:is(:has([data-slot="sidebar"][data-state="expanded"]) *));
 
 :root {
   --radius: 0.625rem;
@@ -15,10 +17,10 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --primary: hsl(160 90 48);
+  --primary-foreground: hsl(150 12 10);
+  --secondary: hsl(165 90 72);
+  --secondary-foreground: hsl(150 12 6);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
@@ -46,15 +48,20 @@
 
 .dark {
   --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
+  /* --back-secondary: oklch(0.20 0.006 285.885); */
+  /* --back-secondary: hsl(170 12 9); */
+  --back-secondary: hsl(240 6 9);
+  --back-tertiary: oklch(0.25 0.006 285.885);
+  /* --foreground: oklch(0.985 0 0); */
+  --foreground: hsl(160 8 84);
   --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
+  --primary: hsl(160 100 50);
+  --primary-foreground: hsl(150 12 10);
+  --secondary: hsl(175 40 60);
+  --secondary-foreground: hsl(150 12 6);
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
@@ -68,27 +75,29 @@
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: hsl(240 6 9);
+  /* --sidebar: hsl(160 30 6); */
+  --sidebar-foreground: hsl(160 8 68);
   --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --sidebar-primary-foreground: hsl(160 100 50);
+  --sidebar-accent: hsl(160 4 15);
+  --sidebar-accent-foreground: hsl(160 100 50);
+  --sidebar-border: hsl(240 0 8);
+  --sidebar-ring: hsl(240, 4%, 46%);
 }
 
 @theme inline {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --color-background: var(--background);
+  --color-back-secondary: var(--back-secondary);
+  --color-back-tertiary: var(--back-tertiary);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
+  --color-primary:var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
+  --color-secondary:var(--secondary); 
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -116,6 +125,23 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --spacing-app-header-h: 3.5rem;
+  --spacing-app-footer-h: 4.75rem;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --text-2xs: 0.76rem;
+  --text-xs: 0.76rem;
+  --text-xs--line-height: calc(1 / 0.76);
+  --text-sm: 0.85rem;
+  --text-sm--line-height: calc(1.1 / 0.85);
+  --text-base: 0.94rem;
+  --text-base--line-height: calc(1.3 / 0.94);
+  --text-lg: 1.115rem;
+  --text-lg--line-height: calc(1.5 / 1.115);
+  --text-xl: 1.23rem;
+  --text-xl--line-height: calc(1.6 / 1.23);
+
 }
 
 @layer base {
@@ -123,7 +149,7 @@
     @apply border-border outline-ring/50
   }
   body {
-    @apply bg-background text-foreground text-base font-sans tracking-wide
+    @apply bg-background text-foreground text-base font-normal font-sans tracking-wide
   }
 
   h1, .h1 {
@@ -153,12 +179,13 @@
   p, .p {
     @apply leading-7 [&:not(:first-child)]:mt-6 text-base
   }
-  span .span {
+
+  span, .span {
     @apply text-base
   }
 
   strong, .strong {
-    @apply text-lg font-semibold
+    @apply text-lg font-medium
   }
 
   small, .small {
@@ -243,16 +270,7 @@
   border-radius: calc(var(--radius) /* 0.25rem = 4px */ - 2px);
 }
 
-@utility header-box {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  height: fit-content;
-  place-content: space-between;
-  align-items: center;
-}
-
-@utility main-box {
+@utility box {
   display: flex;
   flex: 1;
   align-items: center;
@@ -261,11 +279,6 @@
   padding-inline: calc(var(--spacing) * 4) /* 1rem = 16px */;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+@utility box-x-space {
+  @apply px-4 md:px-12
 }

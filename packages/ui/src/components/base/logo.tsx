@@ -13,7 +13,7 @@ export function Logo({ full = false }: LogoPropsT) {
       {full
         ? (
             <Image
-              src="/logo/logo-horizon.png"
+              src="/logo/logo-horizon-green-bg-dark.png"
               alt="logo"
               width={310}
               height={39}
@@ -22,7 +22,7 @@ export function Logo({ full = false }: LogoPropsT) {
           )
         : (
             <Image
-              src="/logo/simbol.png"
+              src="/logo/symbol-green-small.png"
               alt="logo"
               width={200}
               height={76}

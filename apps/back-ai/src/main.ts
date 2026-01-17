@@ -21,6 +21,6 @@ const app = new Hono()
 app.route('/document', documentRoute())
 
 export default {
-  port: 3000,
+  port: 3200,
   fetch: app.fetch,
 }

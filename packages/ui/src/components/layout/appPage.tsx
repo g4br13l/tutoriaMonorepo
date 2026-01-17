@@ -1,4 +1,7 @@
+'use server'
+
 import type { ComponentProps } from 'react'
+import { AppFooterMenu } from './appFooterMenu'
 import { AppHeader } from './appHeader'
 
 
@@ -7,18 +10,21 @@ type AppPagePropsT = {
   title?: string
 } & ComponentProps<'div'>
 
-export function AppPage({ title, children, ...props }: AppPagePropsT) {
+export async function AppPage({ title, children, ...props }: AppPagePropsT) {
+
 
   return (
 
     <main
-      className="f-col items-center gap-8 px-8 w-full h-dvh"
+      className="f-col gap-8 mt-app-header-h mb-app-footer-h md:mb-0 pt-6 pb-12 w-full box-x-space"
       {...props}
     >
 
       <AppHeader title={title} />
 
       {children}
+
+      <AppFooterMenu className="md:hidden" />
 
     </main>
 
