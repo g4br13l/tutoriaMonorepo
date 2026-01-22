@@ -1,12 +1,14 @@
+# Tutoria Ed-Tech
+
+We are an AI-first EdTech startup that believes prosperity comes from competence and merit, building a unique immersive exam-preparation platform that is innovative, engaging, intelligent, and radically simple. Our solution guides each learner through structured study paths, adaptive schedules, and intensive practical training with questions, mock exams, and AI-generated exercises — always focusing on what truly matters to pass.
+
+By combining immersion, personalization, and data-driven intelligence, we turn studying into a consistent, motivating, and highly efficient daily habit. Our AI organizes content, optimizes revision, tracks real progress, and estimates each student’s probability of approval based on actual performance compared to successful candidates.
+
 # Tutoria Monorepo
 
 Monorepo for the Tutoria platform, containing backend services, an admin
 frontend, and shared packages. Built with Bun and Turborepo to keep the
 developer experience fast and consistent.
-
-## Project Name
-
-Tutoria Monorepo
 
 ## Project Objective
 
@@ -85,6 +87,54 @@ Admin web app for Tutoria using the shared UI package.
 - **`@repo/ui`**: Shared React component library and global styles.
 - **`@repo/eslint-config`**: Shared lint rules + custom conventions.
 - **`@repo/typescript-config`**: Shared `tsconfig` presets.
+
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    INFRASTRUCTURE LAYER                     │
+│          (packages/infra-back, packages/infra)              │
+│                                                             │
+│   - Hono routes                                             │
+│   - Drizzle repositories                                    │
+│   - HTTP / DB adapters                                      │
+│   - OpenAPI / Logging                                       │
+│                                                             │
+│   Define ports and Implements adapters                      │
+│   to be used in Application Layer                           │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ implements
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     APPLICATION LAYER                       │
+│                  (apps/back-*)                              │
+│                                                             │
+│   - Use cases                                               │
+│   - Application orchestration                               │
+│   - Use http-router ports and ORM ports (Hono and Drizzle)  │
+│   - Only the `main.ts` file is allowed                      │
+│     to import infra adapters directly to start the app      │
+│   - This project can import other libraries directly        │
+│                                                             │
+│   NO http-frameworks or ORM direct imports                  │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ depends on
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                        DOMAIN LAYER                         │
+│                    (packages/core)                          │
+│                                                             │
+│   - Entities                                                │
+│   - Domain rules                                            │
+│                                                             │
+│   100% framework-agnostic                                   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+
 
 ## How to Run the Project
 

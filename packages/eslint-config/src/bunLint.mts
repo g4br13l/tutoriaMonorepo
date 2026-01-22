@@ -72,6 +72,25 @@ export const bunEslintConf = defineConfig([
         prefix: ['T'],
       }],
 
+      // 'no-restricted-imports': ['error', {
+      //   patterns: [
+      //     {
+      //       group: [
+      //         '*.tb',
+      //         '*.data',
+      //         '*.seed',
+      //         '*/*.tb',
+      //         '*/*.data',
+      //         '*/*.seed',
+      //         '**/*.tb',
+      //         '**/*.data',
+      //         '**/*.seed',
+      //       ],
+      //       message: 'Import from *.main barrel file instead of .tb, .data, or .seed files directly',
+      //     },
+      //   ],
+      // }],
+
     },
   },
 ])

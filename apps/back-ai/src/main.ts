@@ -1,4 +1,3 @@
-import type { MakeRouteDefT } from './shared/infra/http/models/http.portDef'
 import { Hono } from 'hono'
 import { documentRoute } from './modules/document/implementation/route/hono/document.route'
 
@@ -12,9 +11,9 @@ import { documentRoute } from './modules/document/implementation/route/hono/docu
 // const test: AppT = { }
 
 
-const routes: MakeRouteDefT[] = [
-  { hono: documentRoute() },
-]
+// const routes: MakeRouteDefT[] = [
+//   { hono: documentRoute() },
+// ]
 
 
 const app = new Hono()

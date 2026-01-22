@@ -1,4 +1,4 @@
-import type { CircuitT } from '@repo/core/domain'
+import type { CircuitT } from '@repo/core/all'
 import { httpCodes, jsonContent } from '@repo/infra-back/all'
 import z from 'zod'
 
@@ -32,6 +32,14 @@ const CircuitStatusSchema = z.union([
 ])
 
 
+const CircuitSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  salary: z.number(),
+  status: CircuitStatusSchema,
+})
+
+
 
 export function circuitsRouteDef() {
 
@@ -45,14 +53,8 @@ export function circuitsRouteDef() {
       description: 'Lists all Circuits paginated',
       request: undefined,
       responses: {
-        // Use literal 200 instead of [httpCodes.OK] to preserve type inference
-        [httpCodes.OK]: jsonContent<z.ZodType<CircuitT[]>>(
-          z.array(z.object({
-            id: z.string(),
-            title: z.string(),
-            salary: z.number(),
-            status: CircuitStatusSchema,
-          })),
+        [httpCodes.OK]: jsonContent<z.ZodType<CircuitT[] | undefined>>(
+          z.optional(z.array(CircuitSchema)),
           'Retrieve all the circuit data',
         ),
       },
@@ -64,22 +66,12 @@ export function circuitsRouteDef() {
       description: '',
       request: {
         params: z.object({
-          id: z.string().openapi({
-            param: { name: 'id', in: 'path' },
-            example: '10',
-          }),
+          id: z.string().openapi({ param: { name: 'id', in: 'path' } }),
         }),
       },
       responses: {
-        // Use literal 200 instead of [httpCodes.OK] to preserve type inference
-        [httpCodes.OK]: jsonContent(
-          z.object({
-            id: z.string().openapi({
-              param: { name: 'id', in: 'path' },
-              example: '10',
-            }),
-            name: z.string().openapi({ example: 'Police guard Public Exam' }),
-          }),
+        [httpCodes.OK]: jsonContent<z.ZodType<CircuitT | undefined>>(
+          z.optional(CircuitSchema),
           'Retrieve all the circuit data',
         ),
       },

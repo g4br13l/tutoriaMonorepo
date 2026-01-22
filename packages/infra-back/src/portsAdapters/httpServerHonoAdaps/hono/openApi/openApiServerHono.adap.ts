@@ -9,9 +9,7 @@ import { type HonoPinoBindingsT, honoPinoLogger } from '../../pinoLogger/honoPin
 import notFound from '../../../../utils/honoUtils/httpResponses/notFound'
 import { defaultErrorHook } from '../../../../utils/honoUtils/httpResponses/defaultErrorHook'
 import { onError } from '../../../../utils/honoUtils/httpResponses/onError'
-import type { AppServerConfigT } from '../../../httpServerPorts/httpServer.port'
-import type { OpenApiRouteConfigT, OpenApiContextT, OpenApiResponseBuilderT, OpenApiRouteDefinitionT } from '../../../httpServerPorts/openApi/openApiRoute.port'
-import type { ExtractResponsesStatusCodesT, ExtractJsonResponseForStatusT } from '../../../httpServerPorts/openApi/openApiRouteTypes'
+import type { AppServerConfigT, ExtractJsonResponseForStatusT, ExtractResponsesStatusCodesT, OpenApiContextT, OpenApiResponseBuilderT, OpenApiRouteConfigT, OpenApiRouteDefinitionT } from '@repo/core/all'
 
 
 

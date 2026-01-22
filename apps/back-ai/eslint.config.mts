@@ -1,7 +1,7 @@
 
-import { nodeEslintConf } from '@repo/eslint-config/nodeLint'
+import { bunEslintConf } from '@repo/eslint-config/bunLint'
 
 
 
-export default nodeEslintConf
+export default bunEslintConf
 

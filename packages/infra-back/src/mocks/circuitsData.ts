@@ -1,16 +1,15 @@
-import type { CircuitT } from '@repo/core/domain'
-import { circuitEntity } from '@repo/core/domain'
+import { circuitStatusEntity, type CircuitT } from '@repo/core/all'
 
 
 
 export function circuitsData() {
 
-  const { getStatusById } = circuitEntity()
+  const { getStatusById } = circuitStatusEntity()
   const circuitStatusTwo = getStatusById(2)
   const circuitStatusThree = getStatusById(3)
   const circuitStatusFour = getStatusById(4)
 
-  const mockData: CircuitT[] = [
+  const mockData: CircuitT[] | undefined = [
     {
       id: '1',
       publicExam: 'Polícia Civil - SP',
@@ -193,10 +192,20 @@ export function circuitsData() {
     },
   ]
 
+
+  function getEachProp() {
+
+    const title = mockData?.map((m) => m.title) as string[]
+    const salary = mockData?.map((m) => m.salary) as number[]
+
+    return { title, salary }
+  }
+
+
   function getAll() {
 
     return mockData
   }
 
-  return { getAll }
+  return { getAll, mockData, getEachProp }
 }

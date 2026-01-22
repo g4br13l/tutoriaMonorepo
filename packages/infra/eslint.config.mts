@@ -1,6 +1,6 @@
-import { nodeEslintConf } from '@repo/eslint-config/nodeLint'
+import { nextLintConfig } from '@repo/eslint-config/nextLint'
 
 
 
-export default nodeEslintConf
+export default nextLintConfig
 

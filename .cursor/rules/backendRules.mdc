@@ -1,0 +1,165 @@
+---
+globs:
+  - '**/apps/back-*/**/*'
+  - '**/packages/infra-back/**/*'
+alwaysApply: false
+---
+
+# Tutoria backend projects AI Rules
+
+
+## Backend Projects
+
+- **back-ai**: AI-focused backend application layer
+- **back-main**: Core backend application layer
+
+
+## Backend Tech Stack
+
+- **Language**: TypeScript `^5.9`
+- **Runtime / Package Manager**: Bun `1.3.2`
+- **Web framework**: Hono `4.x` (ONLY allowed inside `packages/infra-back`)
+- **ORM**: drizzle-orm `^0.45.1` (ONLY allowed inside `packages/infra-back`)
+- **Schema validation**: Zod `4.x`
+- **OpenAPI Documentation**:
+  - @hono/zod-openapi `^1.2.0`
+  - @scalar/hono-api-reference `0.9.33`
+- **Structured logs**: (these dependencies are ONLY allowed inside `packages/infra-back`)
+  - Pino `^10.1.1`, 
+  - hono-pino `^0.10.3`, 
+  - pino-pretty `^13.1.3`
+- **Linting**: ESLint `9.x` (ONLY allowed inside `@repo/eslint-config`)
+
+
+## Backend Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    INFRASTRUCTURE LAYER                     │
+│          (packages/infra-back, packages/infra)              │
+│                                                             │
+│   - Hono routes                                             │
+│   - Drizzle repositories                                    │
+│   - HTTP / DB adapters                                      │
+│   - OpenAPI / Logging                                       │
+│                                                             │
+│   Define ports and Implements adapters                      │
+│   to be used in Application Layer                           │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ implements
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     APPLICATION LAYER                       │
+│                  (apps/back-*)                              │
+│                                                             │
+│   - Use cases                                               │
+│   - Application orchestration                               │
+│   - Use http-router ports and ORM ports (Hono and Drizzle)  │
+│   - Only the `main.ts` file is allowed                      │
+│     to import infra adapters directly to start the app      │
+│   - This project can import other libraries directly        │
+│                                                             │
+│   NO http-frameworks or ORM direct imports                  │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ depends on
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                        DOMAIN LAYER                         │
+│                    (packages/core)                          │
+│                                                             │
+│   - Entities                                                │
+│   - Domain rules                                            │
+│                                                             │
+│   100% framework-agnostic                                   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+
+## Backend Engineering Principles
+
+- This monorepo follows **Clean Architecture and Hexagonal principles**
+- Dependency direction is strictly enforced
+- The Domain layer MUST be fully framework-agnostic
+- The application layer MUST be HTTP-framework-agnostic and ORM-agnostic, with the ONLY exception of the `main.ts` file.
+- No business logic inside route handlers or controllers
+- Side effects must be isolated in infrastructure adapters
+- Prefer functional programming patterns
+- Avoid classes unless they provide clear value
+- Prefer pure functions, explicit inputs/outputs, and immutability
+- No hidden globals or implicit dependencies
+
+
+## Hard Rules:
+
+- NEVER import `hono` or `drizzle-orm` outside `packages/infra-back`
+- NEVER import any framework in Domain or Application
+- NEVER place business logic in Infrastructure
+- NEVER create bidirectional dependencies
+
+
+## Ports:
+
+- Ports are pure TypeScript types
+- Ports represent business capabilities, not technical operations
+- Ports must be framework-agnostic
+- Adapters exist only to satisfy ports
+
+
+### Backend Apps (`/apps/back-*`)
+
+- MUST NOT import or depend on:
+  - `hono`
+  - `drizzle-orm`
+  - any HTTP framework
+  - any ORM or database client
+- MUST interact ONLY through pure TypeScript ports with HTTP frameworks and ORM libraries
+- MUST remain framework-agnostic regarding HTTP frameworks and ORM or database client
+- Acts only as:
+  - application orchestration
+  - use case coordination
+  - composition of domain logic
+
+
+### Infra Back (`/packages/infra-back`)
+
+- This is the ONLY layer allowed to:
+  - import `hono`
+  - import `drizzle-orm`
+  - import `OpenAPI`, `@hono/zod-openapi`, `@scalar`
+  - import `pino`, `hono-pino`, `pino-pretty`, 
+- Implements adapters that satisfy pure ports defined
+- Depends on domain layer
+- ONLY the `main.ts` file within `back-*` projects are allowed to import adapters of `/packages/infra-back`
+
+
+## Anti-patterns to Avoid
+
+- ❌ Importing `hono` or `drizzle-orm` inside any file differente of `main.ts` in `/apps/back-*`
+- ❌ Defining HTTP-framework-specific routes or DB queries in `/apps/back-*`
+- ❌ Business logic inside infra adapters
+- ❌ Framework-specific types leaking into domain layer
+- ❌ Bidirectional dependencies between layers
+- ❌ Shared mutable state
+- ❌ "utils" dumping ground
+- ❌ Magic strings or implicit behavior
+
+
+## Canonical Patterns
+
+- Domain entities live in `packages/core`
+- Domain layer has no external dependencies
+- Ports are defined as pure TypeScript types
+- Adapters implement ports explicitly
+- Infrastructure depends on application and domain
+
+
+## Canonical Backend Flow
+
+1. `apps/back-*/src/main.ts` file starts the application using adapters on `packages/infra-back`
+2. Infra adapter validates and maps input
+3. Adapter calls application use case via pure port
+4. Use case executes domain logic
+5. Result is returned to infra adapter
+6. Infra adapter maps result to HTTP response

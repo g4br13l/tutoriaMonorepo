@@ -16,8 +16,8 @@ export type HttpResponseT<
   TStatus extends HttpValidStatusCodeT = HttpValidStatusCodeT,
   TMsg extends string | ErrResT = string | ErrResT,
 > = Promise<
-  | { status: TStatus, body?: Tbody, msg: TMsg }
-  | { status: TStatus, body: Tbody, msg?: TMsg }
+  | { status: TStatus, body?: Tbody, msg: TMsg } |
+  { status: TStatus, body: Tbody, msg?: TMsg }
 >
 
 type HttpRequestDefT = {
@@ -54,16 +54,16 @@ export type HttpRouteDefPortT = {
 }
 
 // Defines the input and output types of route handlers in [fileName].routes.ts files.
-export type HttpHandlerPortT<TReq = unknown, TRes = unknown>
-  = (req: TReq extends object ? HttpRequestT<TReq> : undefined) =>
+export type HttpHandlerPortT<TReq = unknown, TRes = unknown> =
+  (req: TReq extends object ? HttpRequestT<TReq> : undefined) =>
   /* Promise< */TRes extends object ? HttpResponseT<TRes> : void /* > */
 
 
 type ExtractResponseDefSchemaT<
   TRouteDef extends HttpRouteDefPortT,
   TStatusDef extends keyof TRouteDef['responses'] = keyof TRouteDef['responses'],
->
-  = TRouteDef['responses'][TStatusDef] extends HttpResponseDefT
+> =
+  TRouteDef['responses'][TStatusDef] extends HttpResponseDefT
     ? z.infer<
       TRouteDef['responses'][TStatusDef]['content']['application/json']['schema']
     >
@@ -77,7 +77,7 @@ export type HttpMappedHandlerPortT<
   req: HttpRequestT<TRouteDef['request'] extends HttpRequestDefT
     ? z.infer<TRouteDef['request']['body']['content']['application/json']['schema']>
     : undefined
-  >
+  >,
 ) => HttpResponseT<
   ExtractResponseDefSchemaT<TRouteDef, TStatusDef>,
   TStatusDef extends HttpValidStatusCodeT ? TStatusDef : never

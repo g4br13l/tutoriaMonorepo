@@ -7,7 +7,7 @@ import type {
   OpenApiMediaTypeT,
   OpenApiSchemaT,
 } from './openApiRouteTypes'
-import type { HttpMethodT } from '../../../utils/http/httpMethods.model'
+import type { HttpMethodT } from '../../../../models/http/httpMethods.model'
 
 
 

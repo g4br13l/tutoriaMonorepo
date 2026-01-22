@@ -2,18 +2,31 @@
   "name": "back-main",
   "version": "0.0.1",
   "private": true,
-  "type": "module",
   "scripts": {
     "dev": "cd ../.. && bun --env-file=env/.env --env-file=apps/back-main/env/.env --hot apps/back-main/src/main.ts",
     "lint": "bunx eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit"
+    "check-types": "bunx tsc --noEmit",
+    "db-generate": "bun env/envAlias.ts drizzle-kit generate",
+    "db-migrate": "bun env/envAlias.ts src/db/migrations/migrate.ts",
+    "db-push": "bun env/envAlias.ts drizzle-kit push",
+    "db-pull": "bun env/envAlias.ts drizzle-kit pull",
+    "db-check": "bun env/envAlias.ts drizzle-kit check",
+    "db-up": "bun env/envAlias.ts drizzle-kit up",
+    "db-studio": "bun env/envAlias.ts drizzle-kit studio",
+    "db-rm-version": "node -e \"const fs=require('fs');const path=require('path');const dir='src/db/migrations';fs.rmSync(path.join(dir,'meta'),{recursive:true,force:true});fs.readdirSync(dir).filter(f=>f.endsWith('.sql')).forEach(f=>fs.unlinkSync(path.join(dir,f)));\"",
+    "db-seed": "bun env/envAlias.ts src/db/seeds/seeds.ts"
   },
+  "type": "module",
   "dependencies": {
+    "drizzle-orm": "^0.45.1",
+    "drizzle-seed": "^0.3.1",
+    "postgres": "^3.4.8"
   },
   "devDependencies": {
     "@repo/core": "0.1.0",
-    "@repo/infra-back": "0.1.0",
     "@repo/eslint-config": "0.0.0",
-    "@repo/typescript-config": "0.1.0"
+    "@repo/infra-back": "0.1.0",
+    "@repo/typescript-config": "0.1.0",
+    "drizzle-kit": "^0.31.8"
   }
 }

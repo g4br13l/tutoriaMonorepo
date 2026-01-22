@@ -1,6 +1,6 @@
 import type { Hook } from '@hono/zod-openapi'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
-import { httpCodes } from '../../http/httpCodes.model'
+import { httpCodes } from '../../../../../core/src/models/http/httpCodes.model'
 
 
 

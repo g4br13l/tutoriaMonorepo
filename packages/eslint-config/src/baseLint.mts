@@ -1,5 +1,5 @@
 import type antfu from '@antfu/eslint-config'
-import suffixAutoCorrect from '../customPlugins/typeAndInterfaceSuffix'
+// import suffixAutoCorrect from '../customPlugins/typeAndInterfaceSuffix'
 
 
 
@@ -27,9 +27,9 @@ export const baseEslintConfig: AntfuParamsConfigT = {
       // Naming convention rules moved to separate export (typescriptNamingRules)
     },
   },
-  plugins: {
-    suffix: suffixAutoCorrect,
-  },
+  // plugins: {
+  //   suffix: suffixAutoCorrect,
+  // },
   rules: {
     'ts/consistent-type-definitions': ['error', 'type'],
     // Naming convention rules moved to typescript.overrides to only apply to TS files

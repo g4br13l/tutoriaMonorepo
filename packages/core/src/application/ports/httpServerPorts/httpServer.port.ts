@@ -1,5 +1,5 @@
-import type { HttpMethodT } from '../../utils/http/httpMethods.model'
-import type { HttpContentfulStatusCodeT, RedirectStatusCodeT } from '../../utils/http/httpStatus.model'
+import type { HttpMethodT } from '../../../models/http/httpMethods.model'
+import type { HttpContentfulStatusCodeT, RedirectStatusCodeT } from '../../../models/http/httpStatus.model'
 
 
 

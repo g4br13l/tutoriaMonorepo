@@ -12,10 +12,12 @@
     "package.json": "tsconfig*, vite*, pnpm-lock*, package-lock*, bun.lock*, pnpm-workspace*, .npm*, .yarn*, yarn*, .nvm*, tailwind.config*, postcss.config*, .env*, .env., Docker*, .docker*, .babel*, webpack*, .release*, commit*, .eslint*, eslint*, eslint.config*, .lint*, .prettier*, .prettier*, turbo.json, .gitignore*, components.json",
   },
   "cSpell.words": [
+    "barrelsby",
     "bunx",
     "elysia",
     "Elysia",
     "hono",
+    "madge",
     "openai",
     "outdir",
     "shadcn",

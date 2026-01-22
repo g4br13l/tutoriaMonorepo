@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Hook } from '@hono/zod-openapi'
 import type { HttpMappedHandlerPortT, HttpRequestT, HttpRouteDefPortT } from '../httpRoute.port'
 import type { HonoAppOpenApiT, HonoAppLogT } from './honoTypes'
@@ -12,7 +13,6 @@ type RouteParamT<TRoute extends HttpRouteDefPortT = HttpRouteDefPortT> = {
 
 export function honoZodOpenApiAdap() {
 
-  // eslint-disable-next-line ts/no-explicit-any
   const defaultHookVal: Hook<any, any, any, any> | undefined = undefined
 
   function makeRoutesOpen() {
@@ -29,7 +29,6 @@ export function honoZodOpenApiAdap() {
     basePath?: string,
   ) {
 
-    // eslint-disable-next-line ts/no-explicit-any
     const routeDef = { ...route.def, path: `${basePath} ${route.def.path}` } as any
 
     app.openapi(routeDef, async (c) => {

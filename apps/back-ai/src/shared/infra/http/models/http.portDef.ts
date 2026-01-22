@@ -16,8 +16,8 @@ import type { HonoAppT } from '../hono/honoTypes'
 
 
 export type RouteLibT =
-  { hono: HonoAppT }
-  | { express: 'ExpressRouteToBeDefinedT' }
+  { hono: HonoAppT } |
+  { express: 'ExpressRouteToBeDefinedT' }
 
 
 export type MakeRouteDefT = {

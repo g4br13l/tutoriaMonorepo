@@ -5,8 +5,8 @@ import { openApiScalarDoc } from './openApi/openApiScalarDoc'
 import { type HonoPinoBindingsT, honoPinoLogger } from '../pinoLogger/honoPinoLogger'
 import notFound from '../../../utils/honoUtils/httpResponses/notFound'
 import { onError } from '../../../utils/honoUtils/httpResponses/onError'
-import type { HttpContentfulStatusCodeT } from '../../../utils/http/httpStatus.model'
-import type { AppRequestT, AppResponseT, AppContextT, AppRouteT, AppServerConfigT } from '../../httpServerPorts/httpServer.port'
+import type { HttpContentfulStatusCodeT } from '../../../../../core/src/models/http/httpStatus.model'
+import type { AppRequestT, AppResponseT, AppContextT, AppRouteT, AppServerConfigT } from '@repo/core/all'
 
 
 

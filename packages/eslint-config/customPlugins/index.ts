@@ -1,7 +1,7 @@
-import typeAndInterfaceSuffix from './typeAndInterfaceSuffix'
+// import typeAndInterfaceSuffix from './typeAndInterfaceSuffix'
 
 
 
-export default {
-  typeAndInterfaceSuffix,
-}
+// export default {
+//   typeAndInterfaceSuffix,
+// }

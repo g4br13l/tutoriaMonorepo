@@ -67,8 +67,10 @@
 			"extralight",
 			"hono",
 			"Llms",
+			"onnotice",
 			"openai",
 			"outdir",
+			"postgres",
 			"shadcn",
 			"syncpack"
 		],

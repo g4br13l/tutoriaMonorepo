@@ -10,6 +10,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "devDependencies": {
+    "@repo/eslint-config": "0.0.0"
+  },
   "exports": {
     "./bunHono": "./src/bunHono.json",
     "./reactLib": "./src/react-library.json"

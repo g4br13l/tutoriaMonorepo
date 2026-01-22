@@ -33,7 +33,7 @@
     "paths": {
       "@/*": ["./*"]
     }
-  },
+  }
   // "include": ["src/**/*", "eslint.config.mts"],
   // "exclude": ["node_modules", "dist"]
 }

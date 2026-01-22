@@ -1,4 +1,4 @@
-import { httpRoute, type AppRouteT } from '@repo/infra-back/all'
+import { httpRoute, type AppRouteT } from '@repo/core/all'
 
 
 

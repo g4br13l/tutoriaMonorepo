@@ -12,7 +12,7 @@ export type HttpExecutionContextT = {
 export type HttpFetchT = (
   request: Request,
   env: HttpEnvT,
-  executionCtx: HttpExecutionContextT
+  executionCtx: HttpExecutionContextT,
 ) => Promise<Response> | Response
 
 
@@ -36,7 +36,7 @@ export type HttpSchemaT = {
   }
 }
 
-export type HttpRouteDef<CtxT>
-  = (method: HttpMethodT, path: string, ctx: CtxT) => unknown
+export type HttpRouteDef<CtxT> =
+  (method: HttpMethodT, path: string, ctx: CtxT) => unknown
 
 export type HttpAppInternalFnsT<CtxT> = Record<'getInter' | 'post', HttpRouteDef<CtxT>>

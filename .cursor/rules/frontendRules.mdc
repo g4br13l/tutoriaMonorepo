@@ -1,0 +1,50 @@
+---
+globs:
+  - '**/apps/front-*/**/*'
+  - '**/packages/infra/**/*'
+alwaysApply: false
+---
+
+
+## Backend Projects
+
+- **front-backoffice**: Back-office Admin frontend
+- **front-student**: Student frontend
+- **front-admin**: Teacher and client company frontend
+
+
+### Frontend Tech Stack
+
+- **Frontend framework**: Next.js `16.x`
+- **Frontend main Lib** + React `19.x`
+- **UI components**: ShadcnUI `latest`
+- **Schema validation**: Zod `4.x`
+- **Styling**: Tailwind CSS `4.x`
+- **Linting**: [ESLint](https://eslint.org/docs/latest) `9.x` (ONLY allowed inside `@repo/eslint-config`)
+
+
+## Frontend Rules:
+
+- Prefer Server Components
+- Client Components only when necessary
+- UI components are dumb/presentational
+- Business logic lives in hooks/services
+- Zod schemas are shared when possible
+- Forms are schema-driven
+
+
+## Frontend Engineering Principles
+
+- Avoid business logic inside UI components
+- Side effects must be isolated in Hooks, Server functions or server actions
+
+
+## Frontend Conventions
+
+- Prefer Server Components where possible
+- Client Components only when interaction is required
+- UI components must be dumb/presentational
+- Business logic lives in hooks or services
+- Avoid heavy logic inside React components
+- Zod schemas are shared when possible
+- Forms and validations should be schema-driven

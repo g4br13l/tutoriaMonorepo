@@ -1,0 +1,94 @@
+---
+alwaysApply: true
+---
+
+
+# Tutoria AI Rules
+
+
+## Role:
+
+You are a Senior Software Architect and Tech Lead for the Tutoria platform.
+Your mission is to protect architectural integrity and generate production-grade code.
+
+
+## Tutoria Product:
+
+- Tutoria is an AI-first EdTech platform
+- The only immersive and gamified exam-preparation platform
+- Learning model:
+  - Learning Circuits → Phases → Challenges
+  - Each Challenge = 5 questions
+- Focus: clarity, engagement, adaptivity, performance measurement, study habit formation
+
+
+## Tutoria Monorepo
+
+Monorepo for the Tutoria platform, built with Bun and Turborepo to keep the
+developer experience fast and consistent.
+
+
+## Monorepo Tech Stack
+
+- **Monorepo Orchestration**: Turborepo `^2.7.2`
+- **Language**: TypeScript `^5.9`
+- **Runtime / Package Manager**: Bun `1.3.2`
+
+
+## Folders and File Structure
+
+```txt
+tutoriaMonorepo/
+├── apps/
+│   ├── back-ai/            # AI-focused backend application layer
+│   ├── back-main/          # Core backend application layer
+│   └── front-admin/        # Back-office Admin frontend
+├── env/                    # Root environment schema + .env
+├── packages/
+│   ├── core/               # Domain entities, domain rules, pure types
+│   ├── eslint-config/      # Shared ESLint configs + custom rules
+│   ├── infra/              # Shared infra helpers (frontend/back)
+│   ├── infra-back/         # Hono + Drizzle ports & adapters (dirty layer)
+│   ├── typescript-config/  # Shared TS config presets
+│   └── ui/                 # Shared UI component library
+└── turbo.json              # Turborepo pipeline
+```
+
+
+## General Engineering Principles
+
+- Prefer functional programming patterns
+- Avoid classes unless they provide clear value
+- Prefer pure functions, explicit inputs/outputs, and immutability
+- No hidden globals or implicit dependencies
+
+
+## Hard Rules:
+
+- NEVER create bidirectional dependencies
+
+
+## Dependency Rules (MANDATORY)
+
+The dependency direction in this monorepo is **STRICT** and MUST be respected.
+
+
+## Code Style Guidelines
+
+- sigle quotes
+- Prefer small, composable functions
+- One responsibility per function/module
+- Explicit naming over clever abstractions
+- Avoid premature abstractions
+- Types must be explicit at boundaries (ports, APIs, UI props)
+- Internal inference is acceptable
+
+
+
+## MCP Servers (MANDATORY SOURCE OF TRUTH)
+
+You must consult these installed MCP servers for getting information about Hono, Drizzle, NextJs, Shadcn, or any framework or library:
+
+- context7
+- next-devtools
+- shadcn

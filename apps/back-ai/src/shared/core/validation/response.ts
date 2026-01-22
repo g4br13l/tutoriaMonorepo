@@ -1,4 +1,3 @@
-/* eslint-disable antfu/top-level-function */
 import type { ErrorBT, ErrorT, MinErrorBT } from './errorTypes'
 import { imt } from '../immutability/immutable'
 import { makeBtError } from './errorTypes'
@@ -27,7 +26,7 @@ export const makeOkRes = <O>(okRes: O): OkResT<O> => (
 )
 
 export const makeErrRes = (errors: [{ tag: string } & MinErrorBT]) => (
-  errors.map(err => makeBtError(err.tag, err))
+  errors.map((err) => makeBtError(err.tag, err))
 )
 
 /* export const makeErrRes = <E extends ErrorBT[]>(errs: E) => (
